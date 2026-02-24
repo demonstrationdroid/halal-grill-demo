@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corner Grill & Halal</title>
+
+<!-- Simple favicon -->
+<link rel="icon" href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
+<text y='0.9em' font-size='90'>🥙</text>
+</svg>">
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Montserrat',sans-serif;}
+body{background:#f4f4f4;color:#222;}
+
+header{
+  background:#111;
+  color:#fff;
+  padding:20px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+header h1{
+  font-weight:800;
+  font-size:22px;
+}
+
+nav a{
+  color:#fff;
+  text-decoration:none;
+  margin-left:20px;
+  font-weight:600;
+}
+
+.hero{
+  background:url('https://images.pexels.com/photos/4958641/pexels-photo-4958641.jpeg') center/cover no-repeat;
+  height:70vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#fff;
+}
+
+.hero h2{
+  background:rgba(0,0,0,0.7);
+  padding:20px;
+  font-size:36px;
+}
+
+section{
+  padding:60px 8%;
+}
+
+.section-title{
+  font-size:28px;
+  margin-bottom:30px;
+  text-align:center;
+  font-weight:800;
+}
+
+/* MENU */
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+}
+
+.menu-item{
+  background:#fff;
+  border-radius:8px;
+  overflow:hidden;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.menu-item img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+
+.menu-content{
+  padding:15px;
+}
+
+.menu-content h3{
+  margin-bottom:5px;
+}
+
+.price{
+  color:#e63946;
+  font-weight:700;
+  margin-top:5px;
+}
+
+/* CONTACT */
+.contact{
+  text-align:center;
+}
+
+.contact p{
+  margin-bottom:10px;
+  font-weight:600;
+}
+
+footer{
+  background:#111;
+  color:#fff;
+  text-align:center;
+  padding:20px;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Corner Grill & Halal</h1>
+  <nav>
+    <a href="#menu">Menu</a>
+    <a href="#contact">Location</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Fresh. Fast. Halal. Open Until 2AM.</h2>
+</section>
+
+<section id="menu">
+  <h2 class="section-title">Popular Items</h2>
+  <div id="menu-container" class="menu-grid"></div>
+</section>
+
+<section id="contact" class="contact">
+  <h2 class="section-title">Visit Us</h2>
+  <p>📍 245 Main Street, Your City</p>
+  <p>📞 (555) 987-6543</p>
+  <p>🕒 Open Daily: 11AM – 2AM</p>
+</section>
+
+<footer>
+  © 2026 Corner Grill & Halal — All Rights Reserved
+</footer>
+
+<script type="application/json" id="menu-data">
+{
+  "items": [
+    {
+      "name": "Chicken Over Rice",
+      "description": "Seasoned grilled chicken, basmati rice, salad & white sauce.",
+      "price": "$9.99",
+      "image": "https://images.pexels.com/photos/4958792/pexels-photo-4958792.jpeg"
+    },
+    {
+      "name": "Lamb Over Rice",
+      "description": "Tender lamb, rice, pita & signature sauce.",
+      "price": "$10.99",
+      "image": "https://images.pexels.com/photos/5410400/pexels-photo-5410400.jpeg"
+    },
+    {
+      "name": "Chicken Gyro",
+      "description": "Wrapped in warm pita with lettuce, tomato & white sauce.",
+      "price": "$8.49",
+      "image": "https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg"
+    },
+    {
+      "name": "Loaded Fries",
+      "description": "Crispy fries topped with chicken, cheese & sauce.",
+      "price": "$7.99",
+      "image": "https://images.pexels.com/photos/1583884/pexels-photo-1583884.jpeg"
+    }
+  ]
+}
+</script>
+
+<script>
+const menuData = JSON.parse(document.getElementById("menu-data").textContent);
+const container = document.getElementById("menu-container");
+
+menuData.items.forEach(item=>{
+  const div=document.createElement("div");
+  div.classList.add("menu-item");
+  div.innerHTML=`
+    <img src="${item.image}" alt="${item.name}">
+    <div class="menu-content">
+      <h3>${item.name}</h3>
+      <p>${item.description}</p>
+      <p class="price">${item.price}</p>
+    </div>
+  `;
+  container.appendChild(div);
+});
+</script>
+
+</body>
+</html>
